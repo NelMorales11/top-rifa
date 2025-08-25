@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+</style>
+</head>
+<body>
+<div class="container">
+<!-- Logo superior -->
+<img src="https://cdn-icons-png.flaticon.com/512/2829/2829075.png" alt="Logo Rifa" class="logo">
+
+
+<h1>🎉 Rifa Web 🎉</h1>
+
+
+<input id="nombre" type="text" placeholder="Nombre del participante">
+<button onclick="agregarParticipante()">Agregar</button>
+
+
+<ul id="lista"></ul>
+
+
+<button onclick="sortear()">Sortear 🎲</button>
+
+
+<div id="ganador" class="winner"></div>
+
+
+<button class="copy-btn" onclick="copiarURL()">Copiar URL de la página</button>
+</div>
+
+
+<script>
+const participantes = [];
+const lista = document.getElementById("lista");
+const ganadorDiv = document.getElementById("ganador");
+
+
+function agregarParticipante() {
+const nombre = document.getElementById("nombre").value.trim();
+if (nombre) {
+participantes.push(nombre);
+const li = document.createElement("li");
+li.textContent = nombre;
+lista.appendChild(li);
+document.getElementById("nombre").value = "";
+} else {
+alert("Por favor escribe un nombre");
+}
+}
+
+
+function sortear() {
+if (participantes.length > 0) {
+const randomIndex = Math.floor(Math.random() * participantes.length);
+const ganador = participantes[randomIndex];
+ganadorDiv.textContent = "🎊 El ganador es: " + ganador + " 🎊";
+} else {
+alert("No hay participantes en la lista");
+}
+}
+
+
+function copiarURL() {
+navigator.clipboard.writeText(window.location.href).then(() => {
+alert("✅ URL copiada: " + window.location.href);
+}).catch(() => {
+alert("⚠️ No se pudo copiar la URL");
+});
+}
+</script>
+</body>
+</html>
